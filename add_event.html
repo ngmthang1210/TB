@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Them lich su kiem dinh/ieu chuan</title>
+</head>
+<body>
+    <h1>Thêm lịch sử kiểm định/hiệu chuẩn cho thiết bị {{ device['name'] }}</h1>
+
+    {% if message %}
+        <p style="color:red;">{{ message }}</p>
+    {% endif %}
+
+    <form method="post">
+        <p>Loại sự kiện:
+            <select name="event_type">
+                <option value="INSPECTION">Kiểm định</option>
+                <option value="CALIBRATION">Hiệu chuẩn</option>
+            </select>
+        </p>
+
+        <p>Ngày thực hiện: <input type="date" name="event_date"></p>
+        <p>Số serial KĐ: <input name="serial_kd"></p>
+        <p>Ngày hết hạn: <input type="date" name="valid_until"></p>
+        <p>Số chứng chỉ: <input name="certificate_no"></p>
+        <p>Đơn vị thực hiện: <input name="provider_name"></p>
+        <p>Kết quả:
+            <select name="result">
+                <option value="PASS">Pass</option>
+                <option value="FAIL">Fail</option>
+            </select>
+        </p>
+        <p>Ghi chú: <textarea name="note"></textarea></p>
+
+        <p><button type="submit">Lưu</button></p>
+    </form>
+
+    <p><a href="/device/{{ device['id'] }}">Quay lại thiết bị</a></p>
+</body>
+</html>

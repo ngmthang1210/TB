@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Sua thiet bi{% endblock %}
+
+{% block content %}
+<h2>Sua thiet bi</h2>
+
+{% if message %}
+    <div class="message-error">{{ message }}</div>
+{% endif %}
+
+<form method="post">
+    <div>
+        <label>Ma thiet bi:</label>
+        <input type="text" name="code" value="{{ device['code'] }}">
+    </div>
+
+    <div>
+        <label>Ten thiet bi:</label>
+        <input type="text" name="name" value="{{ device['name'] }}">
+    </div>
+
+    <div>
+        <label>Loai:</label>
+        <select name="category">
+            <option value="CAN" {% if device['category'] == 'CAN' %}selected{% endif %}>Can</option>
+            <option value="QUA_CAN" {% if device['category'] == 'QUA_CAN' %}selected{% endif %}>Qua can</option>
+            <option value="NHIET_AM_KE" {% if device['category'] == 'NHIET_AM_KE' %}selected{% endif %}>Nhiet am ke</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Model:</label>
+        <input type="text" name="model" value="{{ device['model'] }}">
+    </div>
+
+    <div>
+        <label>Serial number:</label>
+        <input type="text" name="serial_number" value="{{ device['serial_number'] }}">
+    </div>
+
+    <div>
+        <label>Vi tri:</label>
+        <input type="text" name="location" value="{{ device['location'] }}">
+    </div>
+
+    <div>
+        <label>Trang thai:</label>
+        <select name="status">
+            <option value="ACTIVE" {% if device['status'] == 'ACTIVE' %}selected{% endif %}>Dang su dung</option>
+            <option value="INACTIVE" {% if device['status'] == 'INACTIVE' %}selected{% endif %}>Ngung su dung</option>
+            <option value="BROKEN" {% if device['status'] == 'BROKEN' %}selected{% endif %}>Hong</option>
+        </select>
+    </div>
+
+    <div>
+        <button type="submit">Luu</button>
+    </div>
+</form>
+{% endblock %}

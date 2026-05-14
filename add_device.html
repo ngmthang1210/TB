@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}THÊM THIẾT BỊ{% endblock %}
+
+{% block content %}
+<h2>THÊM THIẾT BỊ</h2>
+
+{% if message %}
+    <div class="message-error">{{ message }}</div>
+{% endif %}
+
+<form method="post">
+    <div>
+        <label>Mã thiết bị:</label>
+        <input type="text" name="code">
+    </div>
+
+    <div>
+        <label>Tên thiết bị:</label>
+        <input type="text" name="name">
+    </div>
+
+    <div>
+        <label>Loại:</label>
+        <select name="category">
+            <option value="CAN">Can</option>
+            <option value="QUA_CAN">Qua can</option>
+            <option value="NHIET_AM_KE">Nhiet am ke</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Model:</label>
+        <input type="text" name="model">
+    </div>
+
+    <div>
+        <label>Serial number:</label>
+        <input type="text" name="serial_number">
+    </div>
+
+    <div>
+        <label>Vị trí:</label>
+        <input type="text" name="location">
+    </div>
+
+    <div>
+        <label>Trạng thái:</label>
+        <select name="status">
+            <option value="ACTIVE">Đang sử dụng</option>
+            <option value="INACTIVE">Ngừng sử dụng</option>
+            <option value="BROKEN">Hỏng</option>
+        </select>
+    </div>
+
+    <div>
+        <button type="submit">LƯU</button>
+    </div>
+</form>
+{% endblock %}

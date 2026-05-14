@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Chi tiết thiết bị{% endblock %}
+
+{% block content %}
+<h2>Chi tiết thiết bị</h2>
+
+<p><strong>Ma thiet bi:</strong> {{ device['code'] }}</p>
+<p><strong>Ten thiet bi:</strong> {{ device['name'] }}</p>
+<p><strong>Loai:</strong> {{ device['category'] }}</p>
+<p><strong>Model:</strong> {{ device['model'] }}</p>
+<p><strong>Serial number:</strong> {{ device['serial_number'] }}</p>
+<p><strong>Vi tri:</strong> {{ device['location'] }}</p>
+<p><strong>Trang thai:</strong>
+    {% if device['status'] == 'ACTIVE' %}
+        <span class="badge badge-active">Dang su dung</span>
+    {% elif device['status'] == 'INACTIVE' %}
+        <span class="badge badge-inactive">Ngung su dung</span>
+    {% elif device['status'] == 'BROKEN' %}
+        <span class="badge badge-broken">Hong</span>
+    {% else %}
+        {{ device['status'] }}
+    {% endif %}
+</p>
+
+<h3>Lich su kiem dinh/ieu chuan</h3>
+<p><a href="/add_event/{{ device['id'] }}">Them lich su kiem dinh/ieu chuan</a></p>
+
+<table>
+    <tr>
+        <th>Loai su kien</th>
+        <th>Ngay thuc hien</th>
+        <th>Số serial kiểm định</th>
+        <th>Ngày hết hạn</th>
+        <th>Số chứng chỉ</th>
+        <th>Đơn vị thực hiện</th>
+        <th>Kết quả</th>
+        <th>Ghi chú</th>
+    </tr>
+
+    {% for event in events %}
+    <tr>
+        <td>{{ event['event_type'] }}</td>
+        <td>{{ event['event_date'] }}</td>
+        <td>{{ event['serial_kd'] }}</td>
+        <td>{{ event['valid_until'] }}</td>
+        <td>{{ event['certificate_no'] }}</td>
+        <td>{{ event['provider_name'] }}</td>
+        <td>{{ event['result'] }}</td>
+        <td>{{ event['note'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><a href="/">Quay lai danh sach</a></p>
+{% endblock %}

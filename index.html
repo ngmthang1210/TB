@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Danh sach thiet bi{% endblock %}
+
+{% block content %}
+<h2>DANH SÁCH THIẾT BỊ</h2>
+
+<div class="filter-box">
+    <form method="get" action="/">
+        <div>
+            <label>Từ khóa:</label>
+            <input type="text" name="keyword" value="{{ keyword or '' }}" placeholder="Ma, ten, model, serial, vi tri">
+        </div>
+
+        <div>
+            <label>Loại thiết bị:</label>
+            <select name="category">
+                <option value="">Tất cả</option>
+                <option value="CAN" {% if category == "CAN" %}selected{% endif %}>Cân</option>
+                <option value="QUA_CAN" {% if category == "QUA_CAN" %}selected{% endif %}>Quả cân</option>
+                <option value="NHIET_AM_KE" {% if category == "NHIET_AM_KE" %}selected{% endif %}>Nhiệt ẩm kế</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Trạng thái:</label>
+            <select name="status">
+                <option value="">Tất cả</option>
+                <option value="ACTIVE" {% if status == "ACTIVE" %}selected{% endif %}>Đang sử dụng</option>
+                <option value="INACTIVE" {% if status == "INACTIVE" %}selected{% endif %}>Ngừng sử dụng</option>
+                <option value="BROKEN" {% if status == "BROKEN" %}selected{% endif %}>Hỏng</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit">Lọc</button>
+            <a href="/">Xóa bỏ lọc</a>
+        </div>
+    </form>
+</div>
+
+<table>
+    <tr>
+        <th>Ma</th>
+        <th>Ten</th>
+        <th>Loai</th>
+        <th>Model</th>
+        <th>Serial</th>
+        <th>Vi tri</th>
+        <th>Trang thai</th>
+        <th>Thao tac</th>
+        <th>Kiem dinh / Hieu chuan</th>
+    </tr>
+
+    {% for d in devices %}
+    <tr>
+        <td>{{ d["code"] }}</td>
+        <td>{{ d["name"] }}</td>
+        <td>{{ d["category"] }}</td>
+        <td>{{ d["model"] or "" }}</td>
+        <td>{{ d["serial_number"] or "" }}</td>
+        <td>{{ d["location"] or "" }}</td>
+        <td>
+            {% if d["status"] == "ACTIVE" %}
+                <span class="badge badge-active">Đang sử dụng</span>
+            {% elif d["status"] == "INACTIVE" %}
+                <span class="badge badge-inactive">Ngừng sử dụng</span>
+            {% elif d["status"] == "BROKEN" %}
+                <span class="badge badge-broken">Hỏng</span>
+            {% else %}
+                {{ d["status"] }}
+            {% endif %}
+        </td>
+        <td class="action-links">
+            <a href="/edit/{{ d['id'] }}">Sua</a>
+            <a href="/delete/{{ d['id'] }}" onclick="return confirm('Chuyen thiet bi nay sang ngung su dung?');">Ngừng sử dụng</a>
+        </td>
+        <td class="action-links">
+            <a href="/device/{{ d['id'] }}">Xem</a>
+            <a href="/add_event/{{ d['id'] }}">Thêm</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if not devices %}
+    <div class="message-info">Khong co du lieu phu hop voi dieu kien loc.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Bao cao han kiem dinh / hieu chuan{% endblock %}
+
+{% block content %}
+<h2>{{ report_title }}</h2>
+
+<div class="nav-links">
+    <a href="/">Trang chu</a>
+    <a href="/report_due?due_type=due_30" {% if due_type == 'due_30' %}class="active"{% endif %}>Sap het han 30 ngay</a>
+    <a href="/report_due?due_type=expired" {% if due_type == 'expired' %}class="active"{% endif %}>Da qua han</a>
+    <a href="/report_due?due_type=no_event" {% if due_type == 'no_event' %}class="active"{% endif %}>Chua co lich su</a>
+</div>
+
+<div class="summary-box">
+    So luong ban ghi: <strong>{{ rows|length }}</strong>
+</div>
+
+<table>
+    <tr>
+        <th>Ma</th>
+        <th>Ten</th>
+        <th>Loai</th>
+        <th>Vi tri</th>
+        <th>Loai su kien gan nhat</th>
+        <th>Ngay thuc hien</th>
+        <th>Serial KD</th>
+        <th>Ngay het han</th>
+        <th>So chung chi</th>
+        <th>Don vi thuc hien</th>
+        <th>Ket qua</th>
+    </tr>
+
+    {% for r in rows %}
+    <tr>
+        <td>{{ r["code"] }}</td>
+        <td>{{ r["name"] }}</td>
+        <td>{{ r["category"] }}</td>
+        <td>{{ r["location"] or "" }}</td>
+        <td>{{ r["event_type"] or "" }}</td>
+        <td>{{ r["event_date"] or "" }}</td>
+        <td>{{ r["serial_kd"] or "" }}</td>
+        <td>{{ r["valid_until"] or "" }}</td>
+        <td>{{ r["certificate_no"] or "" }}</td>
+        <td>{{ r["provider_name"] or "" }}</td>
+        <td>{{ r["result"] or "" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if not rows %}
+    <p>Khong co du lieu phu hop.</p>
+{% endif %}
+{% endblock %}
